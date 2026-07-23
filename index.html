@@ -46,6 +46,17 @@
   .badge.s{background:#2a1f2f;color:#f0a8c8;border:1px solid #6a2f52}
   .note{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
   .cta{background:#12261c;border:1px solid #2f6a4c;color:#c7f5dc;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14px}
+  details{background:var(--card2);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+  summary{cursor:pointer;list-style:none;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸";color:var(--mut);font-size:12px;transition:transform .15s}
+  details[open] summary::before{transform:rotate(90deg)}
+  .tag{font-size:11.5px;color:#cfe0ff;background:var(--chip);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+  .sdate{margin-left:auto;font-size:12px;color:var(--mut)}
+  .dbody{padding:2px 16px 16px}
+  .dbody .mini{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin:12px 0 4px;font-weight:700}
+  .dbody .ord{margin:8px 0 2px;color:var(--mut);font-size:13.5px}
+  .dbody .rev{margin:12px 0 0;font-size:13.5px;color:#cfe0ff;background:#12261c;border:1px solid #2f6a4c;border-radius:8px;padding:8px 12px}
 </style>
 </head>
 <body>
@@ -83,6 +94,12 @@
       <tbody><tr><td>23 Jul 2026</td><td><b>PEP</b></td><td>Consumer Staples</td><td>$135.65</td><td>4.36%</td><td>0.428 sh</td><td><span class="badge p">Pending</span></td></tr><tr><td>22 Jul 2026</td><td><b>O</b></td><td>Real Estate (REIT)</td><td>$65.12</td><td>4.99%</td><td>0.921 sh</td><td><span class="badge c">Confirmed</span></td></tr></tbody>
     </table>
     <p style="margin:12px 0 0;color:var(--mut);font-size:13.5px">Confirmed sectors: Real Estate (REIT).</p>
+  </div>
+
+  <div class="card">
+    <h2>Why we hold each — full rationale</h2>
+    <p style="margin:-2px 0 10px;color:var(--mut);font-size:13.5px">Tap any pick to see the case made for it, including the older holdings.</p>
+    <details><summary><b>PEP</b> · PepsiCo, Inc. <span class="tag">Consumer Staples</span> <span class="badge p">Pending</span><span class="sdate">23 Jul 2026</span></summary><div class="dbody"><div class="chips"><span class="chip">Consumer Staples</span><span class="chip">Dividend King · 50+ yrs</span><span class="chip">~15% below analyst target</span></div><p class="ord">~€50 → ≈ 0.428 sh at $135.65 · 4.36% yield · $1.48/quarter ($5.92/yr), paid quarterly — Jan · Mar · Jun · Sep</p><div class="mini">Why it fits</div><ul><li>New sector: adds defensive Consumer Staples to a book that&#x27;s currently 100% Real Estate — real diversification, low correlation to your REIT.</li><li>Big, safe dividend: 4.36% yield near the high end of PEP&#x27;s historical range; a Dividend King with 50+ straight years of increases.</li><li>Cheap for PEP: forward P/E ~15.6 and ~15% below the $155.91 average target — buying value, not chasing a spike.</li><li>Quality compounder: wide moat across global snacks + beverages with decades of pricing power — ideal buy-and-hold.</li></ul><div class="mini">Watch-outs</div><ul><li>Consensus is “Hold” after a soft Q2 — GLP-1 / health-trend worries on snacks and an FX drag; several targets were trimmed.</li><li>Near-term growth is sluggish — treat this as a valuation + income play, not momentum.</li></ul><p class="rev"><b>Latest view:</b> No sell actions today. Your only holding, Realty Income (O), was confirmed as your monthly-dividend anchor — thesis intact, nothing to trim.</p></div></details><details><summary><b>O</b> · Realty Income Corp <span class="tag">Real Estate (REIT)</span> <span class="badge c">Confirmed</span><span class="sdate">22 Jul 2026</span></summary><div class="dbody"><div class="chips"><span class="chip">Real Estate · Net-Lease REIT</span><span class="chip">Monthly dividend</span><span class="chip">Dividend Aristocrat · 25+ yrs</span></div><p class="ord">~€50 → ≈ 0.921 sh at $65.12 · 4.99% yield · Monthly dividend (~$0.264/share); ~4.99% yield at purchase</p><div class="mini">Why it fits</div><ul><li>The Monthly Dividend Company: pays every month rather than quarterly — a steady income cadence that&#x27;s ideal for compounding small weekly buys.</li><li>Dividend Aristocrat: 25+ consecutive years of dividend increases at a ~5% yield, well above the broad market.</li><li>Defensive net-lease model: long leases where tenants cover taxes, insurance and upkeep; income diversified across 1,500+ clients, many industries and several countries.</li><li>Bought ~5% below the average analyst target — a reasonable entry for a core, buy-and-hold income anchor.</li></ul><div class="mini">Watch-outs</div><ul><li>Rate-sensitive: REIT prices can dip when long-term interest rates rise, and higher rates lift its borrowing costs.</li><li>Retail exposure: some tenants are physical retailers; occupancy has stayed high historically but is worth watching.</li></ul><p class="rev"><b>Latest view:</b> Core anchor — hold. Thesis intact: monthly dividend covered, occupancy high, bought below target.</p></div></details>
   </div>
 
   <div class="cta">✅ Bought it on Revolut? Reply <b>“confirmed”</b> in your Claude chat so it's logged as a real holding.</div>

@@ -15,14 +15,19 @@
       "est_shares": "0.921",
       "amount_eur": 50,
       "eurusd": 1.16,
-      "chips": ["Real Estate (Net-Lease REIT)", "Monthly dividend", "Anchor position"],
-      "dividend": "Monthly dividend payer",
+      "chips": ["Real Estate · Net-Lease REIT", "Monthly dividend", "Dividend Aristocrat · 25+ yrs"],
+      "dividend": "Monthly dividend (~$0.264/share); ~4.99% yield at purchase",
       "why": [
-        "Day 1 anchor: defensive net-lease REIT bought ~5% below analyst target.",
-        "Monthly dividend cadence with a long track record of increases."
+        "The Monthly Dividend Company: pays every month rather than quarterly — a steady income cadence that's ideal for compounding small weekly buys.",
+        "Dividend Aristocrat: 25+ consecutive years of dividend increases at a ~5% yield, well above the broad market.",
+        "Defensive net-lease model: long leases where tenants cover taxes, insurance and upkeep; income diversified across 1,500+ clients, many industries and several countries.",
+        "Bought ~5% below the average analyst target — a reasonable entry for a core, buy-and-hold income anchor."
       ],
-      "watchouts": ["Rate-sensitive; REITs can lag when yields rise."],
-      "sell_review": "",
+      "watchouts": [
+        "Rate-sensitive: REIT prices can dip when long-term interest rates rise, and higher rates lift its borrowing costs.",
+        "Retail exposure: some tenants are physical retailers; occupancy has stayed high historically but is worth watching."
+      ],
+      "sell_review": "Core anchor — hold. Thesis intact: monthly dividend covered, occupancy high, bought below target.",
       "status": "CONFIRMED"
     },
     {

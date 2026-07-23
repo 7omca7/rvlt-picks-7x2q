@@ -45,6 +45,25 @@ for p in sorted(picks, key=lambda x: x["date"], reverse=True):
 sell = feat.get("sell_review") or "No sell actions flagged today."
 updated = fmt_date(data.get("updated", feat["date"]))
 
+# Collapsible rationale for every pick (newest first) — so older holdings show their full case too.
+def detail_card(p):
+    pchips = "".join(f'<span class="chip">{esc(c)}</span>' for c in p.get("chips", []))
+    pwhy = "".join(f"<li>{esc(w)}</li>" for w in p.get("why", []))
+    pwatch = "".join(f"<li>{esc(w)}</li>" for w in p.get("watchouts", []))
+    watch_block = f'<div class="mini">Watch-outs</div><ul>{pwatch}</ul>' if pwatch else ""
+    review = p.get("sell_review") or ""
+    review_block = f'<p class="rev"><b>Latest view:</b> {esc(review)}</p>' if review else ""
+    order = (f'~€{p.get("amount_eur",50)} → ≈ {esc(p.get("est_shares","—"))} sh at '
+             f'${esc(p["price_usd"])} · {esc(p.get("yield","—"))} yield · {esc(p.get("dividend","—"))}')
+    return (f'<details><summary><b>{esc(p["ticker"])}</b> · {esc(p["company"])} '
+            f'<span class="tag">{esc(p["sector"])}</span> {badge(p.get("status",""))}'
+            f'<span class="sdate">{fmt_date(p["date"])}</span></summary>'
+            f'<div class="dbody"><div class="chips">{pchips}</div>'
+            f'<p class="ord">{order}</p>'
+            f'<div class="mini">Why it fits</div><ul>{pwhy}</ul>{watch_block}{review_block}</div></details>')
+
+rationale_cards = "".join(detail_card(p) for p in sorted(picks, key=lambda x: x["date"], reverse=True))
+
 HTML = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -93,6 +112,17 @@ HTML = f"""<!DOCTYPE html>
   .badge.s{{background:#2a1f2f;color:#f0a8c8;border:1px solid #6a2f52}}
   .note{{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:22px;padding-top:14px}}
   .cta{{background:#12261c;border:1px solid #2f6a4c;color:#c7f5dc;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14px}}
+  details{{background:var(--card2);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}}
+  summary{{cursor:pointer;list-style:none;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
+  summary::-webkit-details-marker{{display:none}}
+  summary::before{{content:"▸";color:var(--mut);font-size:12px;transition:transform .15s}}
+  details[open] summary::before{{transform:rotate(90deg)}}
+  .tag{{font-size:11.5px;color:#cfe0ff;background:var(--chip);border:1px solid var(--line);padding:2px 8px;border-radius:999px}}
+  .sdate{{margin-left:auto;font-size:12px;color:var(--mut)}}
+  .dbody{{padding:2px 16px 16px}}
+  .dbody .mini{{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);margin:12px 0 4px;font-weight:700}}
+  .dbody .ord{{margin:8px 0 2px;color:var(--mut);font-size:13.5px}}
+  .dbody .rev{{margin:12px 0 0;font-size:13.5px;color:#cfe0ff;background:#12261c;border:1px solid #2f6a4c;border-radius:8px;padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -130,6 +160,12 @@ HTML = f"""<!DOCTYPE html>
       <tbody>{hist_rows}</tbody>
     </table>
     <p style="margin:12px 0 0;color:var(--mut);font-size:13.5px">Confirmed sectors: {esc(", ".join(sectors_confirmed) or "none yet")}.</p>
+  </div>
+
+  <div class="card">
+    <h2>Why we hold each — full rationale</h2>
+    <p style="margin:-2px 0 10px;color:var(--mut);font-size:13.5px">Tap any pick to see the case made for it, including the older holdings.</p>
+    {rationale_cards}
   </div>
 
   <div class="cta">✅ Bought it on Revolut? Reply <b>“confirmed”</b> in your Claude chat so it's logged as a real holding.</div>
