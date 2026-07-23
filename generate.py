@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Regenerate index.html from picks.json.
+Daily routine: append today's pick object to picks["picks"], then run `python3 generate.py`.
+The most recent pick (last in the list) is rendered as the featured card; all picks form the history table.
+"""
+import json, html, datetime, sys, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+data = json.load(open(os.path.join(HERE, "picks.json"), encoding="utf-8"))
+picks = data.get("picks", [])
+if not picks:
+    print("No picks in picks.json"); sys.exit(1)
+
+def esc(x): return html.escape(str(x), quote=True)
+
+def fmt_date(iso):
+    try:
+        return datetime.date.fromisoformat(iso).strftime("%d %b %Y")
+    except Exception:
+        return iso
+
+feat = picks[-1]  # newest = featured
+sectors_confirmed = sorted({p["sector"] for p in picks if p.get("status") == "CONFIRMED"})
+badge = lambda s: ('<span class="badge c">Confirmed</span>' if s == "CONFIRMED"
+                   else '<span class="badge p">Pending</span>' if s == "PENDING"
+                   else f'<span class="badge s">{esc(s.title())}</span>')
+
+chips = "".join(f'<span class="chip">{esc(c)}</span>' for c in feat.get("chips", []))
+why = "".join(f"<li>{esc(w)}</li>" for w in feat.get("why", []))
+watch = "".join(f"<li>{esc(w)}</li>" for w in feat.get("watchouts", []))
+stats = []
+for k, v in [("Price", f'${feat["price_usd"]}'), ("Dividend yield", feat.get("yield", "—")),
+             ("Fwd P/E", feat.get("fwd_pe") or "—"), ("Analyst target", feat.get("target") or "—")]:
+    cls = " grn" if k == "Dividend yield" else " acc" if k == "Analyst target" else ""
+    stats.append(f'<div class="stat"><div class="k">{esc(k)}</div><div class="v{cls}">{esc(v)}</div></div>')
+stats = "".join(stats)
+
+hist_rows = ""
+for p in sorted(picks, key=lambda x: x["date"], reverse=True):
+    hist_rows += (f'<tr><td>{fmt_date(p["date"])}</td><td><b>{esc(p["ticker"])}</b></td>'
+                  f'<td>{esc(p["sector"])}</td><td>${esc(p["price_usd"])}</td>'
+                  f'<td>{esc(p.get("yield","—"))}</td><td>{esc(p.get("est_shares","—"))} sh</td>'
+                  f'<td>{badge(p.get("status",""))}</td></tr>')
+
+sell = feat.get("sell_review") or "No sell actions flagged today."
+updated = fmt_date(data.get("updated", feat["date"]))
+
+HTML = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revolut Daily Picks · Catalin</title>
+<style>
+  :root{{--card:#171e2e;--card2:#1d2740;--line:#2a3452;--ink:#eef2fb;--mut:#9aa7c4;
+    --acc:#4ea1ff;--grn:#3ecf8e;--amb:#f7b955;--chip:#22304e;}}
+  *{{box-sizing:border-box}}
+  body{{margin:0;background:linear-gradient(160deg,#0d111b,#131a2b 60%);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:24px 14px 60px}}
+  .wrap{{max-width:820px;margin:0 auto}}
+  header{{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}}
+  .brand{{font-weight:700;letter-spacing:.3px;font-size:14px;color:var(--mut);text-transform:uppercase}}
+  .date{{font-size:13px;color:var(--mut)}}
+  h1{{font-size:26px;margin:6px 0 2px}}
+  .sub{{color:var(--mut);margin:0 0 18px}}
+  .card{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:14px 0;
+    box-shadow:0 6px 24px rgba(0,0,0,.25)}}
+  .hero{{background:linear-gradient(135deg,#1a2540,#202d4d);border-color:#365089}}
+  .kicker{{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--acc);font-weight:700;margin-bottom:8px}}
+  .tick{{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}}
+  .tick .sym{{font-size:34px;font-weight:800;letter-spacing:.5px}}
+  .tick .co{{font-size:16px;color:var(--mut)}}
+  .chips{{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}}
+  .chip{{background:var(--chip);border:1px solid var(--line);color:#cfe0ff;font-size:12.5px;padding:4px 10px;border-radius:999px}}
+  .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}}
+  .stat{{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}}
+  .stat .k{{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}}
+  .stat .v{{font-size:20px;font-weight:700;margin-top:3px}}
+  .v.grn{{color:var(--grn)}} .v.acc{{color:var(--acc)}}
+  h2{{font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);margin:2px 0 10px}}
+  ul{{margin:0;padding-left:18px}} li{{margin:6px 0}}
+  .order{{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:17px}}
+  .order b{{color:var(--grn)}}
+  .pill{{display:inline-block;background:#233a2e;color:#7ef0b8;border:1px solid #2f6a4c;border-radius:8px;padding:2px 9px;font-size:13px;font-weight:600}}
+  table{{width:100%;border-collapse:collapse;margin-top:6px}}
+  th,td{{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:14px}}
+  th{{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}}
+  .ok{{color:var(--grn)}}
+  .badge{{font-size:11.5px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap}}
+  .badge.c{{background:#16311f;color:#7ef0b8;border:1px solid #2f6a4c}}
+  .badge.p{{background:#332a12;color:#ffd98a;border:1px solid #6a5326}}
+  .badge.s{{background:#2a1f2f;color:#f0a8c8;border:1px solid #6a2f52}}
+  .note{{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:22px;padding-top:14px}}
+  .cta{{background:#12261c;border:1px solid #2f6a4c;color:#c7f5dc;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand">Revolut · Daily Investment Picks</span>
+    <span class="date">Updated {updated}</span>
+  </header>
+
+  <h1>Today's ~€{feat.get("amount_eur",50)} idea</h1>
+  <p class="sub">Balanced dividend + growth · long-term buy &amp; hold · building a diversified income portfolio</p>
+
+  <div class="card hero">
+    <div class="kicker">★ Today's pick · Day {feat.get("day","")}</div>
+    <div class="tick"><span class="sym">{esc(feat["ticker"])}</span><span class="co">{esc(feat["company"])} · {esc(feat.get("exchange",""))}</span></div>
+    <div class="chips">{chips}</div>
+    <div class="grid">{stats}</div>
+  </div>
+
+  <div class="card">
+    <h2>The order on Revolut</h2>
+    <div class="order">Buy <span class="pill">~€{feat.get("amount_eur",50)}</span> of <b>{esc(feat["ticker"])}</b> &nbsp;→&nbsp; ≈ <b>{esc(feat.get("est_shares","—"))} shares</b>
+      <span style="color:var(--mut)">at ${esc(feat["price_usd"])} (@ EUR/USD {esc(feat.get("eurusd","1.16"))})</span></div>
+    <p style="margin:12px 0 0;color:var(--mut);font-size:14px">Dividend: <b style="color:var(--ink)">{esc(feat.get("dividend","—"))}</b>.</p>
+  </div>
+
+  <div class="card"><h2>Why it fits</h2><ul>{why}</ul></div>
+  <div class="card"><h2>Watch-outs</h2><ul>{watch}</ul></div>
+  <div class="card"><h2>Sell / risk review</h2><p style="margin:0"><span class="ok">✔</span> {esc(sell)}</p></div>
+
+  <div class="card">
+    <h2>Pick history</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Ticker</th><th>Sector</th><th>Price</th><th>Yield</th><th>~€50 →</th><th>Status</th></tr></thead>
+      <tbody>{hist_rows}</tbody>
+    </table>
+    <p style="margin:12px 0 0;color:var(--mut);font-size:13.5px">Confirmed sectors: {esc(", ".join(sectors_confirmed) or "none yet")}.</p>
+  </div>
+
+  <div class="cta">✅ Bought it on Revolut? Reply <b>“confirmed”</b> in your Claude chat so it's logged as a real holding.</div>
+
+  <p class="note">Not financial advice — research-based information to help you decide. Prices as of the latest close; EUR/USD ≈ 1.16. Updated automatically each weekday.</p>
+</div>
+</body>
+</html>
+"""
+
+open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(HTML)
+print("index.html regenerated from", len(picks), "picks; featured:", feat["ticker"])

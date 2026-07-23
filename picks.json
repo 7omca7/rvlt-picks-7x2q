@@ -1,0 +1,58 @@
+{
+  "updated": "2026-07-23",
+  "picks": [
+    {
+      "date": "2026-07-22",
+      "day": 1,
+      "ticker": "O",
+      "company": "Realty Income Corp",
+      "exchange": "NYSE",
+      "sector": "Real Estate (REIT)",
+      "price_usd": 65.12,
+      "yield": "4.99%",
+      "fwd_pe": "",
+      "target": "",
+      "est_shares": "0.921",
+      "amount_eur": 50,
+      "eurusd": 1.16,
+      "chips": ["Real Estate (Net-Lease REIT)", "Monthly dividend", "Anchor position"],
+      "dividend": "Monthly dividend payer",
+      "why": [
+        "Day 1 anchor: defensive net-lease REIT bought ~5% below analyst target.",
+        "Monthly dividend cadence with a long track record of increases."
+      ],
+      "watchouts": ["Rate-sensitive; REITs can lag when yields rise."],
+      "sell_review": "",
+      "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-07-23",
+      "day": 2,
+      "ticker": "PEP",
+      "company": "PepsiCo, Inc.",
+      "exchange": "NASDAQ",
+      "sector": "Consumer Staples",
+      "price_usd": 135.65,
+      "yield": "4.36%",
+      "fwd_pe": "15.6",
+      "target": "$155.91",
+      "est_shares": "0.428",
+      "amount_eur": 50,
+      "eurusd": 1.16,
+      "chips": ["Consumer Staples", "Dividend King · 50+ yrs", "~15% below analyst target"],
+      "dividend": "$1.48/quarter ($5.92/yr), paid quarterly — Jan · Mar · Jun · Sep",
+      "why": [
+        "New sector: adds defensive Consumer Staples to a book that's currently 100% Real Estate — real diversification, low correlation to your REIT.",
+        "Big, safe dividend: 4.36% yield near the high end of PEP's historical range; a Dividend King with 50+ straight years of increases.",
+        "Cheap for PEP: forward P/E ~15.6 and ~15% below the $155.91 average target — buying value, not chasing a spike.",
+        "Quality compounder: wide moat across global snacks + beverages with decades of pricing power — ideal buy-and-hold."
+      ],
+      "watchouts": [
+        "Consensus is “Hold” after a soft Q2 — GLP-1 / health-trend worries on snacks and an FX drag; several targets were trimmed.",
+        "Near-term growth is sluggish — treat this as a valuation + income play, not momentum."
+      ],
+      "sell_review": "No sell actions today. Your only holding, Realty Income (O), was confirmed as your monthly-dividend anchor — thesis intact, nothing to trim.",
+      "status": "PENDING"
+    }
+  ]
+}
