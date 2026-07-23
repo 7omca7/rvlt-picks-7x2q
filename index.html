@@ -50,6 +50,7 @@
   .bar .etf{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3a7bd5,#4ea1ff);border-radius:999px}
   .bar .mark{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#eef2fb;opacity:.5}
   .barlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:7px}
+  .mini2{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);font-weight:700;margin-bottom:6px}
   details{background:var(--card2);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
   summary{cursor:pointer;list-style:none;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   summary::-webkit-details-marker{display:none}
@@ -101,10 +102,17 @@
   </div>
 
   <div class="card">
-    <h2>Allocation · target 50% ETFs / 50% stocks</h2>
+    <h2>Portfolio balance</h2>
+    <div class="mini2">Type · target 50% ETFs / 50% stocks</div>
     <div class="bar"><span class="etf" style="width:0%"></span><span class="mark"></span></div>
     <div class="barlbl"><span><b style="color:var(--acc)">0%</b> ETFs / index</span><span><b>100%</b> individual stocks</span></div>
-    <p style="margin:10px 0 0;color:var(--mut);font-size:13.5px">ETFs are under the 50% target — next picks should lean toward broad UCITS index/dividend ETFs to rebalance.</p>
+    <p style="margin:8px 0 2px;color:var(--mut);font-size:13px">ETFs are under the 50% target — next picks should lean toward broad UCITS index/dividend ETFs to rebalance.</p>
+    <div class="mini2" style="margin-top:16px">Currency exposure</div>
+    <div class="chips"><span class="chip">USD · 100%</span></div>
+    <p style="margin:6px 0 2px;color:var(--mut);font-size:13px">Concentrated in one currency — add EUR-denominated names/ETFs to diversify.</p>
+    <div class="mini2" style="margin-top:14px">Geography</div>
+    <div class="chips"><span class="chip">US · 100%</span></div>
+    <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Concentrated in one region — add European / global exposure to diversify.</p>
   </div>
   <div class="card">
     <h2>Why we hold each — full rationale</h2>

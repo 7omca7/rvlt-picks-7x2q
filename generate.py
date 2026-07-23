@@ -68,12 +68,42 @@ elif etf_pct > 55:
     alloc_msg = f"ETFs are above the 50% target — next picks should lean toward individual stocks to rebalance."
 else:
     alloc_msg = "Balanced — within a few points of the 50/50 target."
+# Currency & geography mix (confirmed holdings, by value)
+def mix_by(field, default):
+    agg = {}
+    for p in confirmed:
+        key = p.get(field) or default
+        agg[key] = agg.get(key, 0) + value(p)
+    tot = sum(agg.values())
+    if not tot:
+        return [], "No confirmed holdings yet."
+    rows = sorted(((k, round(100 * v / tot)) for k, v in agg.items()), key=lambda x: -x[1])
+    return rows, ""
+
+cur_rows, _ = mix_by("currency", "USD")
+reg_rows, _ = mix_by("region", "US")
+def top_pct(rows):
+    return rows[0][1] if rows else 0
+def mix_chips(rows):
+    return "".join(f'<span class="chip">{esc(k)} · {v}%</span>' for k, v in rows) or '<span class="chip">—</span>'
+cur_note = ("Concentrated in one currency — add EUR-denominated names/ETFs to diversify." if top_pct(cur_rows) >= 80
+            else "Reasonably spread across currencies." if cur_rows else "")
+reg_note = ("Concentrated in one region — add European / global exposure to diversify." if top_pct(reg_rows) >= 80
+            else "Reasonably spread across regions." if reg_rows else "")
+
 alloc_card = f"""
   <div class="card">
-    <h2>Allocation · target 50% ETFs / 50% stocks</h2>
+    <h2>Portfolio balance</h2>
+    <div class="mini2">Type · target 50% ETFs / 50% stocks</div>
     <div class="bar"><span class="etf" style="width:{etf_pct}%"></span><span class="mark"></span></div>
     <div class="barlbl"><span><b style="color:var(--acc)">{etf_pct}%</b> ETFs / index</span><span><b>{stk_pct}%</b> individual stocks</span></div>
-    <p style="margin:10px 0 0;color:var(--mut);font-size:13.5px">{esc(alloc_msg)}</p>
+    <p style="margin:8px 0 2px;color:var(--mut);font-size:13px">{esc(alloc_msg)}</p>
+    <div class="mini2" style="margin-top:16px">Currency exposure</div>
+    <div class="chips">{mix_chips(cur_rows)}</div>
+    <p style="margin:6px 0 2px;color:var(--mut);font-size:13px">{esc(cur_note)}</p>
+    <div class="mini2" style="margin-top:14px">Geography</div>
+    <div class="chips">{mix_chips(reg_rows)}</div>
+    <p style="margin:6px 0 0;color:var(--mut);font-size:13px">{esc(reg_note)}</p>
   </div>"""
 
 # Collapsible rationale for every pick (newest first) — so older holdings show their full case too.
@@ -147,6 +177,7 @@ HTML = f"""<!DOCTYPE html>
   .bar .etf{{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3a7bd5,#4ea1ff);border-radius:999px}}
   .bar .mark{{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#eef2fb;opacity:.5}}
   .barlbl{{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:7px}}
+  .mini2{{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);font-weight:700;margin-bottom:6px}}
   details{{background:var(--card2);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}}
   summary{{cursor:pointer;list-style:none;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
   summary::-webkit-details-marker{{display:none}}
