@@ -37,11 +37,11 @@
       "company": "PepsiCo, Inc.",
       "exchange": "NASDAQ",
       "sector": "Consumer Staples",
-      "price_usd": 135.65,
+      "price_usd": 134.61,
       "yield": "4.36%",
       "fwd_pe": "15.6",
       "target": "$155.91",
-      "est_shares": "0.428",
+      "est_shares": "0.446",
       "amount_eur": 50,
       "eurusd": 1.16,
       "chips": ["Consumer Staples", "Dividend King · 50+ yrs", "~15% below analyst target"],
@@ -56,8 +56,8 @@
         "Consensus is “Hold” after a soft Q2 — GLP-1 / health-trend worries on snacks and an FX drag; several targets were trimmed.",
         "Near-term growth is sluggish — treat this as a valuation + income play, not momentum."
       ],
-      "sell_review": "No sell actions today. Your only holding, Realty Income (O), was confirmed as your monthly-dividend anchor — thesis intact, nothing to trim.",
-      "status": "PENDING"
+      "sell_review": "Bought 23 Jul at $134.61 (US$60 · 0.4457 sh). Core Consumer Staples holding — hold; thesis intact.",
+      "status": "CONFIRMED"
     }
   ]
 }
