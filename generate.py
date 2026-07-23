@@ -45,6 +45,37 @@ for p in sorted(picks, key=lambda x: x["date"], reverse=True):
 sell = feat.get("sell_review") or "No sell actions flagged today."
 updated = fmt_date(data.get("updated", feat["date"]))
 
+# --- Allocation gauge: target ~50% ETFs/index funds vs individual stocks (confirmed holdings, by value) ---
+def is_etf(p):
+    t = (p.get("type") or "").lower()
+    return t in ("etf", "index", "index fund", "fund")
+def value(p):
+    try:
+        return float(p["price_usd"]) * float(str(p.get("est_shares", "0")).replace("~", "").strip())
+    except Exception:
+        return 0.0
+confirmed = [p for p in picks if p.get("status") == "CONFIRMED"]
+etf_val = sum(value(p) for p in confirmed if is_etf(p))
+stk_val = sum(value(p) for p in confirmed if not is_etf(p))
+tot_val = etf_val + stk_val
+etf_pct = round(100 * etf_val / tot_val) if tot_val else 0
+stk_pct = 100 - etf_pct if tot_val else 0
+if not confirmed:
+    alloc_msg = "No confirmed holdings yet."
+elif etf_pct < 45:
+    alloc_msg = f"ETFs are under the 50% target — next picks should lean toward broad UCITS index/dividend ETFs to rebalance."
+elif etf_pct > 55:
+    alloc_msg = f"ETFs are above the 50% target — next picks should lean toward individual stocks to rebalance."
+else:
+    alloc_msg = "Balanced — within a few points of the 50/50 target."
+alloc_card = f"""
+  <div class="card">
+    <h2>Allocation · target 50% ETFs / 50% stocks</h2>
+    <div class="bar"><span class="etf" style="width:{etf_pct}%"></span><span class="mark"></span></div>
+    <div class="barlbl"><span><b style="color:var(--acc)">{etf_pct}%</b> ETFs / index</span><span><b>{stk_pct}%</b> individual stocks</span></div>
+    <p style="margin:10px 0 0;color:var(--mut);font-size:13.5px">{esc(alloc_msg)}</p>
+  </div>"""
+
 # Collapsible rationale for every pick (newest first) — so older holdings show their full case too.
 def detail_card(p):
     pchips = "".join(f'<span class="chip">{esc(c)}</span>' for c in p.get("chips", []))
@@ -112,6 +143,10 @@ HTML = f"""<!DOCTYPE html>
   .badge.s{{background:#2a1f2f;color:#f0a8c8;border:1px solid #6a2f52}}
   .note{{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:22px;padding-top:14px}}
   .cta{{background:#12261c;border:1px solid #2f6a4c;color:#c7f5dc;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14px}}
+  .bar{{position:relative;height:16px;border-radius:999px;background:#2a3452;overflow:hidden;margin-top:4px}}
+  .bar .etf{{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3a7bd5,#4ea1ff);border-radius:999px}}
+  .bar .mark{{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#eef2fb;opacity:.5}}
+  .barlbl{{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:7px}}
   details{{background:var(--card2);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}}
   summary{{cursor:pointer;list-style:none;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
   summary::-webkit-details-marker{{display:none}}
@@ -161,7 +196,7 @@ HTML = f"""<!DOCTYPE html>
     </table>
     <p style="margin:12px 0 0;color:var(--mut);font-size:13.5px">Confirmed sectors: {esc(", ".join(sectors_confirmed) or "none yet")}.</p>
   </div>
-
+{alloc_card}
   <div class="card">
     <h2>Why we hold each — full rationale</h2>
     <p style="margin:-2px 0 10px;color:var(--mut);font-size:13.5px">Tap any pick to see the case made for it, including the older holdings.</p>

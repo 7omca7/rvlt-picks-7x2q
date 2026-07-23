@@ -46,6 +46,10 @@
   .badge.s{background:#2a1f2f;color:#f0a8c8;border:1px solid #6a2f52}
   .note{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:22px;padding-top:14px}
   .cta{background:#12261c;border:1px solid #2f6a4c;color:#c7f5dc;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:14px}
+  .bar{position:relative;height:16px;border-radius:999px;background:#2a3452;overflow:hidden;margin-top:4px}
+  .bar .etf{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3a7bd5,#4ea1ff);border-radius:999px}
+  .bar .mark{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#eef2fb;opacity:.5}
+  .barlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:7px}
   details{background:var(--card2);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
   summary{cursor:pointer;list-style:none;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   summary::-webkit-details-marker{display:none}
@@ -96,6 +100,12 @@
     <p style="margin:12px 0 0;color:var(--mut);font-size:13.5px">Confirmed sectors: Consumer Staples, Real Estate (REIT).</p>
   </div>
 
+  <div class="card">
+    <h2>Allocation · target 50% ETFs / 50% stocks</h2>
+    <div class="bar"><span class="etf" style="width:0%"></span><span class="mark"></span></div>
+    <div class="barlbl"><span><b style="color:var(--acc)">0%</b> ETFs / index</span><span><b>100%</b> individual stocks</span></div>
+    <p style="margin:10px 0 0;color:var(--mut);font-size:13.5px">ETFs are under the 50% target — next picks should lean toward broad UCITS index/dividend ETFs to rebalance.</p>
+  </div>
   <div class="card">
     <h2>Why we hold each — full rationale</h2>
     <p style="margin:-2px 0 10px;color:var(--mut);font-size:13.5px">Tap any pick to see the case made for it, including the older holdings.</p>
