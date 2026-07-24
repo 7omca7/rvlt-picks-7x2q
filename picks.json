@@ -96,6 +96,38 @@
       ],
       "sell_review": "New position — not yet held. Portfolio sell review: No sell actions today; O (monthly REIT) and PEP (Dividend King) theses both intact.",
       "status": "PENDING"
+    },
+    {
+      "date": "2026-07-24",
+      "day": 4,
+      "ticker": "VHYL",
+      "company": "Vanguard FTSE All-World High Dividend Yield UCITS ETF (Dist)",
+      "exchange": "Euronext Amsterdam",
+      "sector": "ETF · Global Equity Income",
+      "type": "ETF",
+      "currency": "EUR",
+      "region": "Global",
+      "price_usd": 80.63,
+      "yield": "~2.5%",
+      "fwd_pe": "",
+      "target": "",
+      "est_shares": "0.620",
+      "amount_eur": 50,
+      "eurusd": 1.144,
+      "chips": ["ETF · All-World Dividend", "2,300+ holdings", "50% ETF sleeve"],
+      "dividend": "Quarterly distributions — Mar · Jun · Sep · Dec; ~2.5% yield · TER 0.29% (price shown in EUR)",
+      "why": [
+        "Starts the ETF sleeve: this is the anchor toward the ~50% ETF / ~50% stock target — one buy instantly diversifies you across 2,300+ dividend-paying companies.",
+        "All-world reach: spreads across US, Europe, Asia and emerging markets and every major sector — the broadest single-fund diversification you can hold vs your US-stock names.",
+        "Income-tilted and distributing: screens for higher-yielding companies and pays cash quarterly, at a low 0.29% expense ratio.",
+        "Ideal core for small weekly buys: no single-name risk, no thesis to babysit — just steady, compounding market exposure."
+      ],
+      "watchouts": [
+        "Modest headline yield (~2.5%) — the trade-off for breadth; higher-yield dividend ETFs (e.g. Global Dividend Aristocrats) exist but concentrate more, so keep those for later ETF rotations.",
+        "USD-based portfolio priced in EUR — currency moves affect your EUR return even though you buy in euros."
+      ],
+      "sell_review": "New ETF anchor — not yet held. Portfolio sell review: No sell actions today; O, PEP and BMY theses all intact.",
+      "status": "PENDING"
     }
   ]
 }
