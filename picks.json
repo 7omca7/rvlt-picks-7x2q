@@ -1,5 +1,5 @@
 {
-  "updated": "2026-07-23",
+  "updated": "2026-07-24",
   "picks": [
     {
       "date": "2026-07-22",
@@ -64,6 +64,38 @@
       ],
       "sell_review": "Bought 23 Jul at $134.61 (US$60 · 0.4457 sh). Core Consumer Staples holding — hold; thesis intact.",
       "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-07-24",
+      "day": 3,
+      "ticker": "BMY",
+      "company": "Bristol-Myers Squibb Company",
+      "exchange": "NYSE",
+      "sector": "Healthcare (Pharma)",
+      "type": "Stock",
+      "currency": "USD",
+      "region": "US",
+      "price_usd": 61.51,
+      "yield": "4.10%",
+      "fwd_pe": "10.0",
+      "target": "$62.96",
+      "est_shares": "0.930",
+      "amount_eur": 50,
+      "eurusd": 1.144,
+      "chips": ["Healthcare · Big Pharma", "~4.1% dividend", "Forward P/E ~10"],
+      "dividend": "$0.63/quarter ($2.52/yr), paid quarterly — Feb · May · Aug · Nov",
+      "why": [
+        "New sector: adds defensive Healthcare to a book that's Real Estate + Consumer Staples — a genuine third leg with low correlation to what you hold.",
+        "Big, well-covered dividend: ~4.1% yield backed by strong free cash flow and a low ~40% payout — a 16-year streak of increases.",
+        "Deep value: forward P/E ~10 and trading right around the $62.96 average target — you're buying cheap cash flows, not chasing a spike.",
+        "Quality buy-and-hold: a diversified global pharma with a broad drug portfolio and a full pipeline funding the transition past older patents."
+      ],
+      "watchouts": [
+        "Patent cliff: key older drugs (e.g. Eltrombopag; Opdivo later this decade) face loss of exclusivity — newer launches need to fill the gap.",
+        "Consensus is “Hold” with limited near-term upside to target — treat this as a value + income play, not momentum."
+      ],
+      "sell_review": "New position — not yet held. Portfolio sell review: No sell actions today; O (monthly REIT) and PEP (Dividend King) theses both intact.",
+      "status": "PENDING"
     }
   ]
 }
