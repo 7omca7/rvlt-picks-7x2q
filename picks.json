@@ -75,11 +75,11 @@
       "type": "Stock",
       "currency": "USD",
       "region": "US",
-      "price_usd": 61.51,
+      "price_usd": 61.95,
       "yield": "4.10%",
       "fwd_pe": "10.0",
       "target": "$62.96",
-      "est_shares": "0.930",
+      "est_shares": "0.969",
       "amount_eur": 50,
       "eurusd": 1.144,
       "chips": ["Healthcare · Big Pharma", "~4.1% dividend", "Forward P/E ~10"],
@@ -94,8 +94,8 @@
         "Patent cliff: key older drugs (e.g. Eltrombopag; Opdivo later this decade) face loss of exclusivity — newer launches need to fill the gap.",
         "Consensus is “Hold” with limited near-term upside to target — treat this as a value + income play, not momentum."
       ],
-      "sell_review": "New position — not yet held. Portfolio sell review: No sell actions today; O (monthly REIT) and PEP (Dividend King) theses both intact.",
-      "status": "PENDING"
+      "sell_review": "Confirmed holding (bought 24 Jul — 0.9686 sh @ $61.95, US$60) — hold. Thesis intact.",
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-07-24",
@@ -126,8 +126,41 @@
         "Modest headline yield (~2.5%) — the trade-off for breadth; higher-yield dividend ETFs (e.g. Global Dividend Aristocrats) exist but concentrate more, so keep those for later ETF rotations.",
         "USD-based portfolio priced in EUR — currency moves affect your EUR return even though you buy in euros."
       ],
-      "sell_review": "New ETF anchor — not yet held. Portfolio sell review: No sell actions today; O, PEP and BMY theses all intact.",
-      "status": "PENDING"
+      "sell_review": "Skipped — you bought V3YL (Vanguard ESG North America All Cap) instead for the ETF sleeve on 24 Jul. Kept here for reference.",
+      "status": "SKIPPED"
+    },
+    {
+      "date": "2026-07-24",
+      "day": 4,
+      "ticker": "V3YL",
+      "company": "Vanguard ESG North America All Cap UCITS ETF (Dist)",
+      "exchange": "Xetra / Euronext",
+      "sector": "ETF · North America Broad (ESG)",
+      "type": "ETF",
+      "currency": "EUR",
+      "region": "North America",
+      "price_usd": 7.49,
+      "yield": "~0.8%",
+      "fwd_pe": "",
+      "target": "",
+      "est_shares": "6.679",
+      "amount_eur": 50,
+      "eurusd": 1.144,
+      "chips": ["ETF · North America All-Cap", "1,385 holdings", "Your ETF pick"],
+      "dividend": "Quarterly distributions; ~0.8% yield · TER 0.12% (price shown in EUR)",
+      "why": [
+        "Your own choice for the ETF sleeve — a broad North America all-cap ESG fund spanning ~1,385 companies, bought 24 Jul at €7.49 (€50 · 6.6791 sh).",
+        "Ultra-low cost: 0.12% TER, one of the cheapest ways to hold the US/Canada market in a single UCITS line.",
+        "Growth-tilted counterweight to your dividend names (O, PEP) — total-return exposure rather than income.",
+        "Starts the ETF sleeve toward the ~50% target; distributes quarterly so some income still lands."
+      ],
+      "watchouts": [
+        "Low headline yield (~0.8%) — this is a growth/total-return holding, not an income one.",
+        "Heavy US mega-cap concentration typical of North America market-cap funds.",
+        "USD holdings priced in EUR — currency moves affect your EUR return."
+      ],
+      "sell_review": "Confirmed holding — hold. Broad low-cost core; no action.",
+      "status": "CONFIRMED"
     },
     {
       "date": "2026-07-27",
@@ -149,9 +182,9 @@
       "chips": ["ETF · Global Dividend Aristocrats", "Quarterly distributions", "50% ETF sleeve"],
       "dividend": "Quarterly distributions — Mar · Jun · Sep · Dec; ~3.6% yield · TER 0.45% (price shown in EUR)",
       "why": [
-        "Builds the ETF sleeve: confirmed holdings are 0% ETF vs the ~50% target, so today rebalances toward broad UCITS funds — one buy spreads you across ~100 global dividend growers.",
+        "Keeps building the ETF sleeve: confirmed holdings are ~24% ETF (your V3YL) vs the ~50% target — with O, PEP and BMY now confirmed on the stock side, the book still needs more ETF weight, so today keeps rebalancing toward broad UCITS funds.",
         "Quality dividend screen: tracks the S&P Global Dividend Aristocrats — companies with 10+ years of stable or rising dividends — for a ~3.6% yield that is more durable than a pure high-yield screen.",
-        "Complements pending VHYL: where VHYL screens purely for high yield across 2,300+ names, ZPRG adds a dividend-growth quality filter — two different methods, real diversification within the ETF sleeve.",
+        "Complements your V3YL: where V3YL is a low-yield, growth-tilted North America fund, ZPRG adds a global, income-tilted dividend-growth line — different geography and different job within the ETF sleeve.",
         "Ideal for small weekly buys: distributing quarterly, no single-name risk, no thesis to babysit — just steady compounding income exposure."
       ],
       "watchouts": [
@@ -159,7 +192,7 @@
         "TER 0.45% is higher than a plain broad-market ETF (e.g. VHYL 0.29%) — the cost of the aristocrats quality screen.",
         "USD/global holdings priced in EUR — currency moves affect your EUR return even though you buy in euros."
       ],
-      "sell_review": "New ETF — not yet held. Portfolio sell review: No sell actions today; O (monthly REIT) and PEP (Dividend King) theses both intact.",
+      "sell_review": "New ETF — not yet held. Portfolio sell review: No sell actions today; O, PEP, BMY and V3YL all held with theses intact.",
       "status": "PENDING"
     }
   ]
