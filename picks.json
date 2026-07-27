@@ -1,5 +1,5 @@
 {
-  "updated": "2026-07-24",
+  "updated": "2026-07-27",
   "picks": [
     {
       "date": "2026-07-22",
@@ -127,6 +127,39 @@
         "USD-based portfolio priced in EUR — currency moves affect your EUR return even though you buy in euros."
       ],
       "sell_review": "New ETF anchor — not yet held. Portfolio sell review: No sell actions today; O, PEP and BMY theses all intact.",
+      "status": "PENDING"
+    },
+    {
+      "date": "2026-07-27",
+      "day": 5,
+      "ticker": "ZPRG",
+      "company": "SPDR S&P Global Dividend Aristocrats UCITS ETF (Dist)",
+      "exchange": "Xetra",
+      "sector": "ETF · Global Dividend Equity",
+      "type": "ETF",
+      "currency": "EUR",
+      "region": "Global",
+      "price_usd": 35.84,
+      "yield": "~3.6%",
+      "fwd_pe": "",
+      "target": "",
+      "est_shares": "1.395",
+      "amount_eur": 50,
+      "eurusd": 1.143,
+      "chips": ["ETF · Global Dividend Aristocrats", "Quarterly distributions", "50% ETF sleeve"],
+      "dividend": "Quarterly distributions — Mar · Jun · Sep · Dec; ~3.6% yield · TER 0.45% (price shown in EUR)",
+      "why": [
+        "Builds the ETF sleeve: confirmed holdings are 0% ETF vs the ~50% target, so today rebalances toward broad UCITS funds — one buy spreads you across ~100 global dividend growers.",
+        "Quality dividend screen: tracks the S&P Global Dividend Aristocrats — companies with 10+ years of stable or rising dividends — for a ~3.6% yield that is more durable than a pure high-yield screen.",
+        "Complements pending VHYL: where VHYL screens purely for high yield across 2,300+ names, ZPRG adds a dividend-growth quality filter — two different methods, real diversification within the ETF sleeve.",
+        "Ideal for small weekly buys: distributing quarterly, no single-name risk, no thesis to babysit — just steady compounding income exposure."
+      ],
+      "watchouts": [
+        "Near its 52-week high (~€35.85) — fine for steady €50 dollar-cost averaging, but you're not buying a dip here.",
+        "TER 0.45% is higher than a plain broad-market ETF (e.g. VHYL 0.29%) — the cost of the aristocrats quality screen.",
+        "USD/global holdings priced in EUR — currency moves affect your EUR return even though you buy in euros."
+      ],
+      "sell_review": "New ETF — not yet held. Portfolio sell review: No sell actions today; O (monthly REIT) and PEP (Dividend King) theses both intact.",
       "status": "PENDING"
     }
   ]
