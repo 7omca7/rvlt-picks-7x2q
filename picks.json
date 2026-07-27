@@ -172,11 +172,11 @@
       "type": "ETF",
       "currency": "EUR",
       "region": "Global",
-      "price_usd": 35.84,
+      "price_usd": 36.14,
       "yield": "~3.6%",
       "fwd_pe": "",
       "target": "",
-      "est_shares": "1.395",
+      "est_shares": "1.384",
       "amount_eur": 50,
       "eurusd": 1.143,
       "chips": ["ETF · Global Dividend Aristocrats", "Quarterly distributions", "50% ETF sleeve"],
@@ -192,8 +192,8 @@
         "TER 0.45% is higher than a plain broad-market ETF (e.g. VHYL 0.29%) — the cost of the aristocrats quality screen.",
         "USD/global holdings priced in EUR — currency moves affect your EUR return even though you buy in euros."
       ],
-      "sell_review": "New ETF — not yet held. Portfolio sell review: No sell actions today; O, PEP, BMY and V3YL all held with theses intact.",
-      "status": "PENDING"
+      "sell_review": "Confirmed holding (bought 27 Jul — 1.3837 sh @ €36.14, €50) — hold. ETF sleeve now ~36% of the book (V3YL + ZPRG); keep adding ETFs toward the ~50% target.",
+      "status": "CONFIRMED"
     }
   ]
 }
