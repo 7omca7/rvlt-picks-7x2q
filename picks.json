@@ -1,5 +1,5 @@
 {
-  "updated": "2026-07-27",
+  "updated": "2026-07-28",
   "picks": [
     {
       "date": "2026-07-22",
@@ -18,7 +18,11 @@
       "est_shares": "0.921",
       "amount_eur": 50,
       "eurusd": 1.16,
-      "chips": ["Real Estate · Net-Lease REIT", "Monthly dividend", "Dividend Aristocrat · 25+ yrs"],
+      "chips": [
+        "Real Estate · Net-Lease REIT",
+        "Monthly dividend",
+        "Dividend Aristocrat · 25+ yrs"
+      ],
       "dividend": "Monthly dividend (~$0.264/share); ~4.99% yield at purchase",
       "why": [
         "The Monthly Dividend Company: pays every month rather than quarterly — a steady income cadence that's ideal for compounding small weekly buys.",
@@ -50,7 +54,11 @@
       "est_shares": "0.446",
       "amount_eur": 50,
       "eurusd": 1.16,
-      "chips": ["Consumer Staples", "Dividend King · 50+ yrs", "~15% below analyst target"],
+      "chips": [
+        "Consumer Staples",
+        "Dividend King · 50+ yrs",
+        "~15% below analyst target"
+      ],
       "dividend": "$1.48/quarter ($5.92/yr), paid quarterly — Jan · Mar · Jun · Sep",
       "why": [
         "New sector: adds defensive Consumer Staples to a book that's currently 100% Real Estate — real diversification, low correlation to your REIT.",
@@ -82,7 +90,11 @@
       "est_shares": "0.969",
       "amount_eur": 50,
       "eurusd": 1.144,
-      "chips": ["Healthcare · Big Pharma", "~4.1% dividend", "Forward P/E ~10"],
+      "chips": [
+        "Healthcare · Big Pharma",
+        "~4.1% dividend",
+        "Forward P/E ~10"
+      ],
       "dividend": "$0.63/quarter ($2.52/yr), paid quarterly — Feb · May · Aug · Nov",
       "why": [
         "New sector: adds defensive Healthcare to a book that's Real Estate + Consumer Staples — a genuine third leg with low correlation to what you hold.",
@@ -114,7 +126,11 @@
       "est_shares": "0.620",
       "amount_eur": 50,
       "eurusd": 1.144,
-      "chips": ["ETF · All-World Dividend", "2,300+ holdings", "50% ETF sleeve"],
+      "chips": [
+        "ETF · All-World Dividend",
+        "2,300+ holdings",
+        "50% ETF sleeve"
+      ],
       "dividend": "Quarterly distributions — Mar · Jun · Sep · Dec; ~2.5% yield · TER 0.29% (price shown in EUR)",
       "why": [
         "Starts the ETF sleeve: this is the anchor toward the ~50% ETF / ~50% stock target — one buy instantly diversifies you across 2,300+ dividend-paying companies.",
@@ -146,7 +162,11 @@
       "est_shares": "6.679",
       "amount_eur": 50,
       "eurusd": 1.144,
-      "chips": ["ETF · North America All-Cap", "1,385 holdings", "Your ETF pick"],
+      "chips": [
+        "ETF · North America All-Cap",
+        "1,385 holdings",
+        "Your ETF pick"
+      ],
       "dividend": "Quarterly distributions; ~0.8% yield · TER 0.12% (price shown in EUR)",
       "why": [
         "Your own choice for the ETF sleeve — a broad North America all-cap ESG fund spanning ~1,385 companies, bought 24 Jul at €7.49 (€50 · 6.6791 sh).",
@@ -179,7 +199,11 @@
       "est_shares": "1.384",
       "amount_eur": 50,
       "eurusd": 1.143,
-      "chips": ["ETF · Global Dividend Aristocrats", "Quarterly distributions", "50% ETF sleeve"],
+      "chips": [
+        "ETF · Global Dividend Aristocrats",
+        "Quarterly distributions",
+        "50% ETF sleeve"
+      ],
       "dividend": "Quarterly distributions — Mar · Jun · Sep · Dec; ~3.6% yield · TER 0.45% (price shown in EUR)",
       "why": [
         "Keeps building the ETF sleeve: confirmed holdings are ~24% ETF (your V3YL) vs the ~50% target — with O, PEP and BMY now confirmed on the stock side, the book still needs more ETF weight, so today keeps rebalancing toward broad UCITS funds.",
@@ -194,6 +218,43 @@
       ],
       "sell_review": "Confirmed holding (bought 27 Jul — 1.3837 sh @ €36.14, €50) — hold. ETF sleeve now ~36% of the book (V3YL + ZPRG); keep adding ETFs toward the ~50% target.",
       "status": "CONFIRMED"
+    },
+    {
+      "date": "2026-07-28",
+      "day": 6,
+      "ticker": "VHYL",
+      "company": "Vanguard FTSE All-World High Dividend Yield UCITS ETF (Dist)",
+      "exchange": "Euronext Amsterdam",
+      "sector": "ETF · Global Equity Income",
+      "type": "ETF",
+      "currency": "EUR",
+      "region": "Global",
+      "price_usd": 78.36,
+      "yield": "~2.6%",
+      "fwd_pe": "",
+      "target": "",
+      "est_shares": "0.638",
+      "amount_eur": 50,
+      "eurusd": 1.141,
+      "chips": [
+        "ETF · All-World High Dividend",
+        "2,328 holdings",
+        "Rebalancing ETF sleeve"
+      ],
+      "dividend": "Quarterly distributions — Mar · Jun · Sep · Dec; ~2.6% yield · TER 0.29% (price shown in EUR)",
+      "why": [
+        "Rebalances the ETF sleeve: confirmed holdings are ~39% ETF (V3YL + ZPRG) vs the ~50% target, so today adds broad ETF weight — one buy spreads you across 2,300+ dividend-paying companies worldwide.",
+        "Broadest single-fund diversification: the FTSE All-World High Dividend Yield index reaches across the US, Europe, Asia and emerging markets and every major sector — a true global core vs your US-heavy stock names.",
+        "Complements what you hold: where ZPRG screens narrowly for 10+ year dividend-growers and V3YL is North-America growth, VHYL is broad market-cap global high-yield — a different job and a wider net.",
+        "Low-cost, income-tilted and distributing: 0.29% TER and quarterly cash distributions at a ~2.6% yield — ideal for compounding small weekly buys with no single-name risk."
+      ],
+      "watchouts": [
+        "Modest headline yield (~2.6%) — the trade-off for breadth; more concentrated dividend ETFs yield more but diversify less.",
+        "Overlaps somewhat with ZPRG on global dividend exposure, though VHYL is far broader and market-cap weighted rather than an aristocrat screen.",
+        "USD-based holdings priced in EUR — currency moves affect your EUR return even though you buy in euros."
+      ],
+      "sell_review": "No sell actions today — all confirmed holdings (O, PEP, BMY, V3YL, ZPRG) remain holds with theses intact.",
+      "status": "PENDING"
     }
   ]
 }
