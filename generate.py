@@ -50,8 +50,14 @@ def is_etf(p):
     t = (p.get("type") or "").lower()
     return t in ("etf", "index", "index fund", "fund")
 def value(p):
+    # Normalize every holding to EUR so the balance mixes USD stocks and EUR ETFs correctly.
     try:
-        return float(p["price_usd"]) * float(str(p.get("est_shares", "0")).replace("~", "").strip())
+        v = float(p["price_usd"]) * float(str(p.get("est_shares", "0")).replace("~", "").strip())
+        if (p.get("currency") or "USD").upper() == "USD":
+            fx = float(p.get("eurusd") or 1.16)  # eurusd = USD per 1 EUR → EUR value = USD / eurusd
+            if fx:
+                v = v / fx
+        return v
     except Exception:
         return 0.0
 confirmed = [p for p in picks if p.get("status") == "CONFIRMED"]
@@ -88,8 +94,68 @@ def mix_chips(rows):
     return "".join(f'<span class="chip">{esc(k)} · {v}%</span>' for k, v in rows) or '<span class="chip">—</span>'
 cur_note = ("Concentrated in one currency — add EUR-denominated names/ETFs to diversify." if top_pct(cur_rows) >= 80
             else "Reasonably spread across currencies." if cur_rows else "")
-reg_note = ("Concentrated in one region — add European / global exposure to diversify." if top_pct(reg_rows) >= 80
-            else "Reasonably spread across regions." if reg_rows else "")
+
+# --- Look-through industry & region spread (confirmed holdings, € value-weighted) ---
+# Each holding may carry estimated underlying weights: "sectors" {name:pct} and "regions" {name:pct}.
+# Single stocks fall back to 100% of their own sector; region falls back to a mapped continent.
+def _continent(label):
+    l = (label or "").lower()
+    if "europe" in l: return "Europe"
+    if "north america" in l or l in ("us", "usa", "u.s.", "united states", "canada"): return "North America"
+    if "asia" in l or "pacific" in l or "japan" in l or "emerging" in l: return "Asia-Pacific"
+    if "global" in l or "world" in l: return "Other / Global"
+    return label or "Other"
+
+def _weights(p, field, fallback_label):
+    w = p.get(field)
+    if isinstance(w, dict) and w:
+        return w
+    return {fallback_label: 100.0}
+
+def lookthrough(field, fallback_field, mapper=None):
+    agg = {}
+    for p in confirmed:
+        val = value(p)
+        if not val:
+            continue
+        fb = p.get(fallback_field) or "Other"
+        if mapper:
+            fb = mapper(fb)
+        w = _weights(p, field, fb)
+        s = sum(w.values()) or 1.0
+        for k, pct in w.items():
+            key = mapper(k) if mapper else k
+            agg[key] = agg.get(key, 0) + val * (pct / s)
+    tot = sum(agg.values())
+    if not tot:
+        return []
+    return sorted(((k, round(100 * v / tot)) for k, v in agg.items()), key=lambda x: -x[1])
+
+sec_spread = lookthrough("sectors", "sector")
+reg_spread = lookthrough("regions", "region", _continent)
+
+SEC_PALETTE = ["#4ea1ff", "#3ecf8e", "#f7b955", "#e0729b", "#9b8cff", "#5bd1d7",
+               "#f4845f", "#a3c644", "#c78bff", "#6ea8fe", "#d98a5b", "#8fd694"]
+REG_PALETTE = ["#4ea1ff", "#3ecf8e", "#f7b955", "#e0729b", "#9b8cff"]
+
+def spread_bars(rows, palette):
+    if not rows:
+        return '<p style="color:var(--mut);font-size:13px;margin:4px 0">No confirmed holdings yet.</p>'
+    out = ""
+    for i, (k, pct) in enumerate(rows):
+        col = palette[i % len(palette)]
+        out += (f'<div class="sbar"><div class="sbl"><span>{esc(k)}</span><span>{pct}%</span></div>'
+                f'<div class="strack"><span style="width:{max(pct,1)}%;background:{col}"></span></div></div>')
+    return out
+
+europe_pct = next((v for k, v in reg_spread if k == "Europe"), 0)
+reg_note = (f"European exposure is only ~{europe_pct}% and entirely indirect (via the global dividend ETFs) — "
+            "add a dedicated European name or Europe ETF to build a real Europe sleeve." if europe_pct < 20
+            else "Reasonably spread across regions, including Europe.")
+# Flag under-represented industries (below ~5% of the book)
+thin_sectors = [k for k, v in sec_spread if v < 5]
+sec_note = ("Broadly spread across sectors — thin in: " + ", ".join(thin_sectors) + "." if thin_sectors
+            else "Broadly spread across sectors.")
 
 alloc_card = f"""
   <div class="card">
@@ -101,9 +167,18 @@ alloc_card = f"""
     <div class="mini2" style="margin-top:16px">Currency exposure</div>
     <div class="chips">{mix_chips(cur_rows)}</div>
     <p style="margin:6px 0 2px;color:var(--mut);font-size:13px">{esc(cur_note)}</p>
-    <div class="mini2" style="margin-top:14px">Geography</div>
-    <div class="chips">{mix_chips(reg_rows)}</div>
-    <p style="margin:6px 0 0;color:var(--mut);font-size:13px">{esc(reg_note)}</p>
+  </div>
+  <div class="card">
+    <h2>Industry spread</h2>
+    <div class="mini2">By sector · look-through estimate across confirmed holdings (ETFs broken down to their underlying sectors)</div>
+    <div class="spread">{spread_bars(sec_spread, SEC_PALETTE)}</div>
+    <p style="margin:10px 0 0;color:var(--mut);font-size:13px">{esc(sec_note)}</p>
+  </div>
+  <div class="card">
+    <h2>Region spread</h2>
+    <div class="mini2">By geography · look-through estimate (ETFs broken down to their underlying countries/continents)</div>
+    <div class="spread">{spread_bars(reg_spread, REG_PALETTE)}</div>
+    <p style="margin:10px 0 0;color:var(--mut);font-size:13px">{esc(reg_note)}</p>
   </div>"""
 
 # Collapsible rationale for every pick (newest first) — so older holdings show their full case too.
@@ -178,6 +253,12 @@ HTML = f"""<!DOCTYPE html>
   .bar .mark{{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#eef2fb;opacity:.5}}
   .barlbl{{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:7px}}
   .mini2{{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);font-weight:700;margin-bottom:6px}}
+  .spread{{margin-top:10px}}
+  .sbar{{margin:9px 0}}
+  .sbl{{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}}
+  .sbl span:last-child{{color:var(--mut);font-variant-numeric:tabular-nums}}
+  .strack{{height:9px;border-radius:999px;background:#2a3452;overflow:hidden}}
+  .strack span{{display:block;height:100%;border-radius:999px}}
   details{{background:var(--card2);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}}
   summary{{cursor:pointer;list-style:none;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
   summary::-webkit-details-marker{{display:none}}

@@ -35,7 +35,13 @@
         "Retail exposure: some tenants are physical retailers; occupancy has stayed high historically but is worth watching."
       ],
       "sell_review": "Core anchor — hold. Thesis intact: monthly dividend covered, occupancy high, bought below target.",
-      "status": "CONFIRMED"
+      "status": "CONFIRMED",
+      "sectors": {
+        "Real Estate": 100
+      },
+      "regions": {
+        "North America": 100
+      }
     },
     {
       "date": "2026-07-23",
@@ -71,7 +77,13 @@
         "Near-term growth is sluggish — treat this as a valuation + income play, not momentum."
       ],
       "sell_review": "Bought 23 Jul at $134.61 (US$60 · 0.4457 sh). Core Consumer Staples holding — hold; thesis intact.",
-      "status": "CONFIRMED"
+      "status": "CONFIRMED",
+      "sectors": {
+        "Consumer Staples": 100
+      },
+      "regions": {
+        "North America": 100
+      }
     },
     {
       "date": "2026-07-24",
@@ -107,7 +119,13 @@
         "Consensus is “Hold” with limited near-term upside to target — treat this as a value + income play, not momentum."
       ],
       "sell_review": "Confirmed holding (bought 24 Jul — 0.9686 sh @ $61.95, US$60) — hold. Thesis intact.",
-      "status": "CONFIRMED"
+      "status": "CONFIRMED",
+      "sectors": {
+        "Health Care": 100
+      },
+      "regions": {
+        "North America": 100
+      }
     },
     {
       "date": "2026-07-24",
@@ -180,7 +198,23 @@
         "USD holdings priced in EUR — currency moves affect your EUR return."
       ],
       "sell_review": "Confirmed holding — hold. Broad low-cost core; no action.",
-      "status": "CONFIRMED"
+      "status": "CONFIRMED",
+      "sectors": {
+        "Technology": 30,
+        "Financials": 13,
+        "Consumer Discretionary": 11,
+        "Health Care": 11,
+        "Industrials": 10,
+        "Communication Services": 8,
+        "Consumer Staples": 5,
+        "Energy": 3,
+        "Utilities": 3,
+        "Real Estate": 3,
+        "Materials": 3
+      },
+      "regions": {
+        "North America": 100
+      }
     },
     {
       "date": "2026-07-27",
@@ -217,7 +251,25 @@
         "USD/global holdings priced in EUR — currency moves affect your EUR return even though you buy in euros."
       ],
       "sell_review": "Confirmed holding (bought 27 Jul — 1.3837 sh @ €36.14, €50) — hold. ETF sleeve now ~36% of the book (V3YL + ZPRG); keep adding ETFs toward the ~50% target.",
-      "status": "CONFIRMED"
+      "status": "CONFIRMED",
+      "sectors": {
+        "Financials": 20,
+        "Utilities": 15,
+        "Consumer Staples": 13,
+        "Industrials": 12,
+        "Energy": 10,
+        "Materials": 10,
+        "Health Care": 6,
+        "Real Estate": 6,
+        "Consumer Discretionary": 4,
+        "Communication Services": 4
+      },
+      "regions": {
+        "North America": 48,
+        "Europe": 27,
+        "Asia-Pacific": 18,
+        "Other / Global": 7
+      }
     },
     {
       "date": "2026-07-28",
@@ -255,7 +307,26 @@
         "Overlaps somewhat with ZPRG as another global dividend fund, though the regional and sector weights are very different."
       ],
       "sell_review": "Confirmed holding (bought 28 Jul — 1.2637432 sh @ €39.57, €50). ETF sleeve now ~49% of the book (V3YL + ZPRG + ISPA) — on the ~50% target. Hold; no sell actions today.",
-      "status": "CONFIRMED"
+      "status": "CONFIRMED",
+      "sectors": {
+        "Financials": 38,
+        "Real Estate": 8,
+        "Energy": 8,
+        "Consumer Discretionary": 8,
+        "Utilities": 8,
+        "Materials": 8,
+        "Communication Services": 6,
+        "Industrials": 6,
+        "Consumer Staples": 5,
+        "Health Care": 3,
+        "Technology": 2
+      },
+      "regions": {
+        "Europe": 35,
+        "Asia-Pacific": 32,
+        "North America": 23,
+        "Other / Global": 10
+      }
     }
   ]
 }

@@ -51,6 +51,12 @@
   .bar .mark{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#eef2fb;opacity:.5}
   .barlbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:7px}
   .mini2{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut);font-weight:700;margin-bottom:6px}
+  .spread{margin-top:10px}
+  .sbar{margin:9px 0}
+  .sbl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+  .sbl span:last-child{color:var(--mut);font-variant-numeric:tabular-nums}
+  .strack{height:9px;border-radius:999px;background:#2a3452;overflow:hidden}
+  .strack span{display:block;height:100%;border-radius:999px}
   details{background:var(--card2);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
   summary{cursor:pointer;list-style:none;padding:13px 16px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   summary::-webkit-details-marker{display:none}
@@ -104,15 +110,24 @@
   <div class="card">
     <h2>Portfolio balance</h2>
     <div class="mini2">Type · target 50% ETFs / 50% stocks</div>
-    <div class="bar"><span class="etf" style="width:45%"></span><span class="mark"></span></div>
-    <div class="barlbl"><span><b style="color:var(--acc)">45%</b> ETFs / index</span><span><b>55%</b> individual stocks</span></div>
+    <div class="bar"><span class="etf" style="width:49%"></span><span class="mark"></span></div>
+    <div class="barlbl"><span><b style="color:var(--acc)">49%</b> ETFs / index</span><span><b>51%</b> individual stocks</span></div>
     <p style="margin:8px 0 2px;color:var(--mut);font-size:13px">Balanced — within a few points of the 50/50 target.</p>
     <div class="mini2" style="margin-top:16px">Currency exposure</div>
-    <div class="chips"><span class="chip">USD · 55%</span><span class="chip">EUR · 45%</span></div>
+    <div class="chips"><span class="chip">USD · 51%</span><span class="chip">EUR · 49%</span></div>
     <p style="margin:6px 0 2px;color:var(--mut);font-size:13px">Reasonably spread across currencies.</p>
-    <div class="mini2" style="margin-top:14px">Geography</div>
-    <div class="chips"><span class="chip">US · 55%</span><span class="chip">North America · 15%</span><span class="chip">Global · 15%</span><span class="chip">Global (ex-US tilt) · 15%</span></div>
-    <p style="margin:6px 0 0;color:var(--mut);font-size:13px">Reasonably spread across regions.</p>
+  </div>
+  <div class="card">
+    <h2>Industry spread</h2>
+    <div class="mini2">By sector · look-through estimate across confirmed holdings (ETFs broken down to their underlying sectors)</div>
+    <div class="spread"><div class="sbar"><div class="sbl"><span>Consumer Staples</span><span>21%</span></div><div class="strack"><span style="width:21%;background:#4ea1ff"></span></div></div><div class="sbar"><div class="sbl"><span>Real Estate</span><span>20%</span></div><div class="strack"><span style="width:20%;background:#3ecf8e"></span></div></div><div class="sbar"><div class="sbl"><span>Health Care</span><span>20%</span></div><div class="strack"><span style="width:20%;background:#f7b955"></span></div></div><div class="sbar"><div class="sbl"><span>Financials</span><span>12%</span></div><div class="strack"><span style="width:12%;background:#e0729b"></span></div></div><div class="sbar"><div class="sbl"><span>Technology</span><span>5%</span></div><div class="strack"><span style="width:5%;background:#9b8cff"></span></div></div><div class="sbar"><div class="sbl"><span>Industrials</span><span>5%</span></div><div class="strack"><span style="width:5%;background:#5bd1d7"></span></div></div><div class="sbar"><div class="sbl"><span>Consumer Discretionary</span><span>4%</span></div><div class="strack"><span style="width:4%;background:#f4845f"></span></div></div><div class="sbar"><div class="sbl"><span>Utilities</span><span>4%</span></div><div class="strack"><span style="width:4%;background:#a3c644"></span></div></div><div class="sbar"><div class="sbl"><span>Communication Services</span><span>3%</span></div><div class="strack"><span style="width:3%;background:#c78bff"></span></div></div><div class="sbar"><div class="sbl"><span>Energy</span><span>3%</span></div><div class="strack"><span style="width:3%;background:#6ea8fe"></span></div></div><div class="sbar"><div class="sbl"><span>Materials</span><span>3%</span></div><div class="strack"><span style="width:3%;background:#d98a5b"></span></div></div></div>
+    <p style="margin:10px 0 0;color:var(--mut);font-size:13px">Broadly spread across sectors — thin in: Consumer Discretionary, Utilities, Communication Services, Energy, Materials.</p>
+  </div>
+  <div class="card">
+    <h2>Region spread</h2>
+    <div class="mini2">By geography · look-through estimate (ETFs broken down to their underlying countries/continents)</div>
+    <div class="spread"><div class="sbar"><div class="sbl"><span>North America</span><span>79%</span></div><div class="strack"><span style="width:79%;background:#4ea1ff"></span></div></div><div class="sbar"><div class="sbl"><span>Europe</span><span>10%</span></div><div class="strack"><span style="width:10%;background:#3ecf8e"></span></div></div><div class="sbar"><div class="sbl"><span>Asia-Pacific</span><span>8%</span></div><div class="strack"><span style="width:8%;background:#f7b955"></span></div></div><div class="sbar"><div class="sbl"><span>Other / Global</span><span>3%</span></div><div class="strack"><span style="width:3%;background:#e0729b"></span></div></div></div>
+    <p style="margin:10px 0 0;color:var(--mut);font-size:13px">European exposure is only ~10% and entirely indirect (via the global dividend ETFs) — add a dedicated European name or Europe ETF to build a real Europe sleeve.</p>
   </div>
   <div class="card">
     <h2>Why we hold each — full rationale</h2>
