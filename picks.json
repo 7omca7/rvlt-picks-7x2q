@@ -229,11 +229,11 @@
       "type": "ETF",
       "currency": "EUR",
       "region": "Global (ex-US tilt)",
-      "price_usd": 37.68,
+      "price_usd": 39.57,
       "yield": "~4.5%",
       "fwd_pe": "",
       "target": "",
-      "est_shares": "1.327",
+      "est_shares": "1.264",
       "amount_eur": 50,
       "eurusd": 1.141,
       "chips": [
@@ -243,7 +243,7 @@
       ],
       "dividend": "Quarterly distributions; ~4.5% trailing 12-mo yield · TER 0.46% (price shown in EUR)",
       "why": [
-        "Rebalances the ETF sleeve: confirmed holdings are ~39% ETF (V3YL + ZPRG) vs the ~50% target, so today adds ETF weight toward the split.",
+        "Completed the rebalance: with ISPA confirmed, the ETF sleeve is ~49% of the book (V3YL + ZPRG + ISPA) — right on the ~50% ETF / ~50% stock target.",
         "Big dividend: tracks the 100 highest-yielding global stocks for a ~4.5% trailing yield — the highest-income line in your book, paid quarterly.",
         "Real regional diversification: genuinely ex-US-tilted (US ~21%, Hong Kong ~10%, Australia ~9%, France ~9%) — fills the Europe/Asia-Pacific gap your US-heavy stocks and NA-focused V3YL leave open.",
         "Different job from ZPRG: where ZPRG screens for US-heavy dividend-growth quality, ISPA is a high-yield value screen with a financials/energy/real-estate tilt — a complementary methodology, not a duplicate."
@@ -254,8 +254,8 @@
         "USD/global holdings priced in EUR — currency moves affect your EUR return even though you buy in euros.",
         "Overlaps somewhat with ZPRG as another global dividend fund, though the regional and sector weights are very different."
       ],
-      "sell_review": "No sell actions today — all confirmed holdings (O, PEP, BMY, V3YL, ZPRG) remain holds with theses intact.",
-      "status": "PENDING"
+      "sell_review": "Confirmed holding (bought 28 Jul — 1.2637432 sh @ €39.57, €50). ETF sleeve now ~49% of the book (V3YL + ZPRG + ISPA) — on the ~50% target. Hold; no sell actions today.",
+      "status": "CONFIRMED"
     }
   ]
 }
