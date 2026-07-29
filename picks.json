@@ -1,5 +1,5 @@
 {
-  "updated": "2026-07-28",
+  "updated": "2026-07-29",
   "picks": [
     {
       "date": "2026-07-22",
@@ -326,6 +326,49 @@
         "Asia-Pacific": 32,
         "North America": 23,
         "Other / Global": 10
+      }
+    },
+    {
+      "date": "2026-07-29",
+      "day": 7,
+      "ticker": "TTE",
+      "company": "TotalEnergies SE",
+      "exchange": "NYSE (ADR)",
+      "sector": "Energy (Integrated Oil & Gas)",
+      "type": "Stock",
+      "currency": "USD",
+      "region": "Europe",
+      "price_usd": 84.18,
+      "yield": "4.68%",
+      "fwd_pe": "8.6",
+      "target": "$95.00",
+      "est_shares": "0.677",
+      "amount_eur": 50,
+      "eurusd": 1.14,
+      "chips": [
+        "Energy · Integrated Supermajor",
+        "European (French) · new sector",
+        "~4.7% yield · fwd P/E 8.6"
+      ],
+      "dividend": "Quarterly dividend (~$0.985/share; ~$3.94/yr); ~4.68% yield · payout ratio ~49%",
+      "why": [
+        "New sector + new region: adds Energy — absent from your stock sleeve (O Real Estate, PEP Staples, BMY Healthcare) — and European (French) exposure to an all-US stock book, directly addressing the Europe underweight.",
+        "Big, well-covered dividend: ~4.7% yield paid quarterly with a conservative ~49% payout ratio — an integrated supermajor whose cash flow spans oil, gas, a fast-growing LNG franchise and low-carbon electricity.",
+        "Value entry: ~8.6x forward earnings and ~13% below the $95 average analyst target (consensus Buy) — buying cheap cash flows, not chasing a spike.",
+        "Quality buy-and-hold: a strong balance sheet and ongoing buybacks help support the payout through the commodity cycle."
+      ],
+      "watchouts": [
+        "Cyclical: earnings and the dividend track oil & gas prices — a sharp crude decline pressures cash flow and could slow buybacks.",
+        "French dividend withholding tax applies to the NYSE ADR distributions (treaty relief may reduce it) — trims the net yield versus a fund in a tax-advantaged wrapper.",
+        "Long-term energy-transition and regulatory risk for oil & gas majors."
+      ],
+      "sell_review": "No sell actions today — all six confirmed holdings (O, PEP, BMY, V3YL, ZPRG, ISPA) remain intact long-term positions with no thesis breaks or dividend cuts. TTE is today's new suggestion (PENDING).",
+      "status": "PENDING",
+      "sectors": {
+        "Energy": 100
+      },
+      "regions": {
+        "Europe": 100
       }
     }
   ]
