@@ -374,9 +374,9 @@
     {
       "date": "2026-07-30",
       "day": 8,
-      "ticker": "VWRL",
+      "ticker": "VGWL",
       "company": "Vanguard FTSE All-World UCITS ETF (USD) Distributing",
-      "exchange": "Euronext Amsterdam",
+      "exchange": "Xetra",
       "sector": "ETF · Global All-World (broad market)",
       "type": "ETF",
       "currency": "EUR",
@@ -391,20 +391,21 @@
       "chips": [
         "ETF · 3,739-stock All-World",
         "Broad market-cap · developed + emerging",
-        "Rebalancing ETF sleeve"
+        "= VWRL, Xetra line (on Revolut)"
       ],
       "dividend": "Quarterly distributions; ~1.27% trailing 12-mo yield · TER 0.14% (price shown in EUR)",
       "why": [
         "Rebalances toward target: with 4 confirmed stocks vs 3 ETFs, the ETF sleeve slipped to ~42% of the book — a €50 ETF buy moves it back toward the ~50% ETF / ~50% stock split.",
         "Maximum breadth: one line gives you ~3,739 stocks across developed and emerging markets (~57% US) — the broadest single holding in your book and the true market-cap core the sleeve was missing.",
         "Different job from your other ETFs: V3YL is North-America-only, ZPRG screens dividend aristocrats and ISPA screens top-100 high yield — VWRL adds the plain broad-market global index those tilts leave out, reducing overlap and single-factor risk.",
-        "Cheap and durable: 0.14% TER, quarterly distributions, one of the largest and most liquid UCITS ETFs — an ideal long-term buy-and-hold anchor."
+        "Cheap and durable: 0.14% TER, quarterly distributions, one of the largest and most liquid UCITS ETFs — an ideal long-term buy-and-hold anchor.",
+        "Available on your Revolut: VGWL is the Xetra-listed line of the same fund (your V3YL/ZPRG/ISPA are all Xetra lines too), so search 'VGWL' or ISIN IE00B3RBWM25 rather than the Amsterdam VWRL that didn't show."
       ],
       "watchouts": [
         "Lower yield than your dividend funds (~1.3% vs ISPA's ~4.5%) — this is a growth-and-breadth holding, not an income line.",
         "US/tech concentration: ~57% US and ~31% technology means it leans on mega-cap US tech — broad, but not immune to a US drawdown.",
         "Global holdings priced in EUR — currency moves affect your euro return even though you buy in euros.",
-        "If VWRL is not offered on your Revolut, the accumulating twin VWCE (ISIN IE00BK5BQT80) tracks the same index (but reinvests dividends rather than paying them)."
+        "This is the Xetra listing (VGWL) of the same fund as VWRL — same ISIN IE00B3RBWM25 and price. Search Revolut by 'VGWL' or the ISIN; the Amsterdam VWRL line isn't on your Revolut. Accumulating twin: VWCE/VGWE (reinvests dividends)."
       ],
       "sell_review": "No sell actions today. All 7 confirmed holdings (O, PEP, BMY, TTE, V3YL, ZPRG, ISPA) are intact quality dividend payers bought within the last week — no dividend cuts, broken theses or major overvaluations. Today's job is rebalancing the ETF sleeve back up toward ~50%.",
       "status": "PENDING",
