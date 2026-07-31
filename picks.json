@@ -1,5 +1,5 @@
 {
-  "updated": "2026-07-30",
+  "updated": "2026-07-31",
   "picks": [
     {
       "date": "2026-07-22",
@@ -427,6 +427,64 @@
         "Europe": 14,
         "Asia-Pacific": 14,
         "Emerging / Other": 10
+      }
+    },
+    {
+      "date": "2026-07-31",
+      "day": 9,
+      "ticker": "FGEQ",
+      "company": "Fidelity Global Quality Income UCITS ETF (Distributing)",
+      "exchange": "Xetra",
+      "sector": "ETF · Global Quality Dividend",
+      "type": "ETF",
+      "currency": "EUR",
+      "region": "Global (developed)",
+      "price_usd": 10.05,
+      "yield": "~1.75%",
+      "fwd_pe": "",
+      "target": "",
+      "est_shares": "4.975",
+      "amount_eur": 50,
+      "eurusd": 1.152,
+      "chips": [
+        "ETF · ~242 global quality large-caps",
+        "Quality + dividend-growth screen",
+        "Xetra EUR line (on Revolut)"
+      ],
+      "dividend": "Quarterly distributions; ~1.75% trailing yield · TER 0.40% (price shown in EUR)",
+      "why": [
+        "Rebalances toward target: ETFs are ~42% of your confirmed holdings (4 stocks vs 3 ETFs), so a €50 ETF buy keeps nudging the book back toward the ~50% ETF / ~50% stock split.",
+        "Adds the one factor your sleeve is missing: you already own dividend-aristocrats (ZPRG), pure high-yield (ISPA), broad North America (V3YL) and broad market-cap (VGWL, pending) — FGEQ layers on a QUALITY / dividend-growth screen (high return-on-capital, low debt, sustainable and rising payouts).",
+        "Quality means durable income, not just high income: the ~1.75% yield looks modest next to ISPA's ~4.5%, but it comes from highly profitable companies with low payout ratios — dividends far less likely to be cut and more likely to grow, so it complements rather than duplicates your two high-yield funds.",
+        "Cheap, liquid, buy-and-hold: ~242 global quality large-caps, 0.40% TER, ~€777M AUM, quarterly distributions, up ~12% YTD — the Xetra EUR line (ISIN IE00BYXVGZ48) is the one that shows on your Revolut, so search 'FGEQ' or the ISIN."
+      ],
+      "watchouts": [
+        "Lower yield than your dividend funds (~1.75% vs ISPA ~4.5% and ZPRG ~3.6%) — this is a quality/growth income line, not a high-yield line.",
+        "US / tech tilt: quality screens lean toward large US tech and healthcare names, so there is some overlap with V3YL and the pending VGWL on mega-cap US stocks.",
+        "Holdings are global but the line is priced in EUR — currency moves still affect your euro return even though you buy in euros.",
+        "Price shown (~€10.05) is the latest available Xetra quote (~1 Jul at ~€10.03; small uptrend since); your fill will be at today's market. An accumulating twin exists if you'd prefer reinvested dividends.",
+        "Prior pick VGWL (30 Jul) is still PENDING — confirm or skip it so the tracker reflects your real book."
+      ],
+      "sell_review": "No sell actions today. All 7 confirmed holdings (O, PEP, BMY, TTE, V3YL, ZPRG, ISPA) are intact quality dividend payers / broad ETFs bought within the last ~9 days — no dividend cuts, broken theses or major overvaluation. Today's job is continuing to rebalance the ETF sleeve toward ~50%.",
+      "status": "PENDING",
+      "sectors": {
+        "Technology": 22,
+        "Financials": 15,
+        "Health Care": 13,
+        "Industrials": 11,
+        "Consumer Discretionary": 10,
+        "Consumer Staples": 9,
+        "Communication Services": 7,
+        "Energy": 5,
+        "Materials": 3,
+        "Utilities": 3,
+        "Real Estate": 2
+      },
+      "regions": {
+        "North America": 66,
+        "Europe": 18,
+        "Asia-Pacific": 12,
+        "Emerging / Other": 4
       }
     }
   ]
