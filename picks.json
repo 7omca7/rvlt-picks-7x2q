@@ -1,5 +1,5 @@
 {
-  "updated": "2026-07-31",
+  "updated": "2026-08-03",
   "picks": [
     {
       "date": "2026-07-22",
@@ -485,6 +485,60 @@
         "Europe": 18,
         "Asia-Pacific": 12,
         "Emerging / Other": 4
+      }
+    },
+    {
+      "date": "2026-08-03",
+      "day": 10,
+      "ticker": "EUNY",
+      "company": "iShares Emerging Markets Dividend UCITS ETF (Dist)",
+      "exchange": "Xetra",
+      "sector": "ETF · Emerging Markets High Dividend",
+      "type": "ETF",
+      "currency": "EUR",
+      "region": "Emerging Markets",
+      "price_usd": 16.60,
+      "yield": "~5.1%",
+      "fwd_pe": "",
+      "target": "",
+      "est_shares": "3.012",
+      "amount_eur": 50,
+      "eurusd": 1.16,
+      "chips": [
+        "ETF · EM High Dividend",
+        "~5.1% yield · quarterly",
+        "Fills the 0% EM gap"
+      ],
+      "dividend": "Quarterly distributions; ~5.1% trailing yield · TER 0.65% (price shown in EUR)",
+      "why": [
+        "Fills the biggest hole in your book: every confirmed and pending holding is US, Europe or global-developed — emerging markets are 0% of the portfolio. EUNY adds ~100-160 high-yielding EM dividend payers (Taiwan, China, Brazil, India, South Africa and more) in a single line.",
+        "Rebalances toward target: ETFs are ~42% of your confirmed holdings (4 stocks vs 3 ETFs), so a €50 ETF buy keeps nudging the book back toward the ~50% ETF / ~50% stock split.",
+        "Big dividend, on-strategy: ~5.1% trailing yield paid quarterly — the highest-yielding line you'd own, and EM as a region still trades at low valuations versus developed markets, so you're adding income and cheap breadth at once.",
+        "Xetra EUR line on your Revolut: EUNY (ISIN IE00B652H904) is the German-listed line of the same fund as SEDY (LSE) — search 'EUNY' or the ISIN, matching the V3YL/ZPRG/ISPA pattern that shows on your Revolut."
+      ],
+      "watchouts": [
+        "Emerging-markets risk: EM equities carry higher currency, political and liquidity risk than developed markets, and can be volatile — appropriate as a €50 satellite, not a core.",
+        "Higher cost: 0.65% TER is the most expensive line in your book — the price of a concentrated EM dividend screen.",
+        "High-yield screens can hold value traps: a top-yield methodology can pick up companies with stressed payouts, so dividends may be less stable than a quality screen.",
+        "Near its 52-week high (range ~€13.06-16.85) after a ~+22% year — fine for steady €50 averaging, but you're not buying a dip.",
+        "Prior picks VGWL (30 Jul) and FGEQ (31 Jul) are still PENDING — confirm or skip them so the tracker reflects your real book."
+      ],
+      "sell_review": "No sell actions today. All 7 confirmed holdings (O, PEP, BMY, TTE, V3YL, ZPRG, ISPA) are intact quality dividend payers / broad ETFs bought within the last ~2 weeks — no dividend cuts, broken theses or major overvaluation. Today's job is continuing to rebalance the ETF sleeve toward ~50% while adding the missing emerging-markets region.",
+      "status": "PENDING",
+      "sectors": {
+        "Financials": 25,
+        "Technology": 18,
+        "Materials": 12,
+        "Energy": 10,
+        "Communication Services": 9,
+        "Consumer Discretionary": 7,
+        "Utilities": 7,
+        "Real Estate": 5,
+        "Consumer Staples": 4,
+        "Industrials": 3
+      },
+      "regions": {
+        "Emerging / Other": 100
       }
     }
   ]
