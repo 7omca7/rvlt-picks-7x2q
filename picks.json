@@ -1,5 +1,5 @@
 {
- "updated": "2026-08-04",
+ "updated": "2026-08-10",
  "picks": [
   {
    "date": "2026-07-22",
@@ -593,6 +593,162 @@
    },
    "regions": {
     "Europe": 100
+   }
+  },
+  {
+   "date": "2026-08-05",
+   "day": 12,
+   "ticker": "TDIV",
+   "company": "VanEck Morningstar Developed Markets Dividend Leaders UCITS ETF (Dist)",
+   "exchange": "Xetra",
+   "sector": "ETF · Developed Markets High Dividend",
+   "type": "ETF",
+   "currency": "EUR",
+   "region": "Global (Developed)",
+   "price_usd": 53.5,
+   "yield": "~3.00%",
+   "fwd_pe": "",
+   "target": "",
+   "est_shares": "0.9346",
+   "amount_eur": 50,
+   "eurusd": 1.153,
+   "chips": [
+    "ETF · Developed Markets High Dividend",
+    "~3.0% yield · quarterly",
+    "100 dividend leaders"
+   ],
+   "dividend": "Quarterly distributions; ~3.0% trailing yield · TER 0.38% (price shown in EUR)",
+   "why": [
+    "Different index and top names vs your held funds: Morningstar Developed Markets Dividend Leaders picks the 100 highest-yielding developed-market large caps (Exxon, Verizon, Nestle among top holdings), distinct from V3YL (broad NA), ZPRG (global aristocrats) and ISPA (global high-div).",
+    "Rebalances toward target: ETFs are ~42% of your confirmed holdings, so another €50 EUR ETF nudges the book toward the ~50/50 split.",
+    "On-strategy income: ~3.0% yield with a large €9bn, liquid fund and a low 0.38% TER.",
+    "Xetra EUR line on your Revolut: search 'VDIV' or ISIN NL0011683594 (Amsterdam line TDIV)."
+   ],
+   "watchouts": [
+    "Near its 52-week high (range ~€42.11-53.80) after a strong ~+30% year — steady averaging, not a dip buy.",
+    "Financials + energy make up ~52% of the fund, overlapping ISPA and your TTE energy position.",
+    "Prior picks VGWL, FGEQ, EUNY and SPYW are all still PENDING — confirm or skip so the tracker reflects your real book."
+   ],
+   "sell_review": "",
+   "status": "PENDING",
+   "sectors": {
+    "Financials": 30,
+    "Energy": 22,
+    "Health Care": 10,
+    "Consumer Staples": 10,
+    "Communication Services": 8,
+    "Utilities": 7,
+    "Industrials": 6,
+    "Materials": 4,
+    "Consumer Discretionary": 3
+   },
+   "regions": {
+    "North America": 55,
+    "Europe": 30,
+    "Asia-Pacific": 15
+   }
+  },
+  {
+   "date": "2026-08-06",
+   "day": 13,
+   "ticker": "ZPRI",
+   "company": "SPDR Morningstar Multi-Asset Global Infrastructure UCITS ETF (Dist)",
+   "exchange": "Xetra",
+   "sector": "ETF · Global Infrastructure",
+   "type": "ETF",
+   "currency": "EUR",
+   "region": "Global",
+   "price_usd": 33.2,
+   "yield": "~2.86%",
+   "fwd_pe": "",
+   "target": "",
+   "est_shares": "1.5060",
+   "amount_eur": 50,
+   "eurusd": 1.153,
+   "chips": [
+    "ETF · Global Infrastructure",
+    "~2.86% yield · semi-annual",
+    "Real-asset diversifier"
+   ],
+   "dividend": "Semi-annual distributions; ~2.86% trailing yield (EUR 0.95/12mo) · TER 0.40% (price shown in EUR)",
+   "why": [
+    "Adds a sector you don't hold: global listed infrastructure (utilities, transport, airports, energy pipelines). Top names include NextEra Energy, Union Pacific, Iberdrola, Southern Co and Enbridge.",
+    "Rebalances toward target: another €50 EUR ETF keeps nudging the book toward the ~50% ETF / ~50% stock split.",
+    "Real-asset diversifier: ~50% infrastructure equity / ~50% infrastructure bonds gives inflation-resilient cash flows and lower volatility than pure equity.",
+    "Xetra EUR line on your Revolut: search 'ZPRI' or ISIN IE00BQWJFQ70."
+   ],
+   "watchouts": [
+    "Moderate ~2.86% yield and semi-annual (not quarterly) payouts.",
+    "Half the fund is infrastructure bonds, adding some interest-rate/duration sensitivity.",
+    "US-heavy (~26%); still overlaps somewhat with a global book.",
+    "Five ETF picks (VGWL, FGEQ, EUNY, SPYW, TDIV) are all still PENDING — confirm or skip at least one."
+   ],
+   "sell_review": "",
+   "status": "PENDING",
+   "sectors": {
+    "Utilities": 40,
+    "Industrials": 25,
+    "Energy": 20,
+    "Communication Services": 8,
+    "Real Estate": 7
+   },
+   "regions": {
+    "North America": 50,
+    "Europe": 28,
+    "Asia-Pacific": 15,
+    "Other": 7
+   }
+  },
+  {
+   "date": "2026-08-10",
+   "day": 14,
+   "ticker": "SPYD",
+   "company": "SPDR S&P US Dividend Aristocrats UCITS ETF (Dist)",
+   "exchange": "Xetra",
+   "sector": "ETF · US Dividend Growth Aristocrats",
+   "type": "ETF",
+   "currency": "EUR",
+   "region": "North America",
+   "price_usd": 75.2,
+   "yield": "~1.97%",
+   "fwd_pe": "",
+   "target": "",
+   "est_shares": "0.6649",
+   "amount_eur": 50,
+   "eurusd": 1.156,
+   "chips": [
+    "ETF · US Dividend Aristocrats",
+    "~1.97% yield · quarterly",
+    "20+ yr dividend growers"
+   ],
+   "dividend": "Quarterly distributions; ~1.97% trailing yield (EUR 1.48/12mo) · TER 0.35% (price shown in EUR)",
+   "why": [
+    "Fills the one sleeve you don't have: a dedicated US dividend-growth fund. SPYD tracks the S&P High Yield Dividend Aristocrats — US companies that have raised dividends for 20+ consecutive years (155 holdings).",
+    "Complements, not duplicates: your V3YL is a broad ESG fund yielding just ~0.75%, and ZPRG/ISPA are global. SPYD targets proven US dividend growers specifically — quality/growth balance against your high-yielders (ISPA ~4.5%, ZPRG ~3.6%).",
+    "Rebalances toward target: ETFs are ~42% of your confirmed holdings (4 stocks vs 3 ETFs), so another €50 EUR ETF keeps nudging the book toward the ~50/50 split.",
+    "Xetra EUR line on your Revolut: search 'SPYD' or ISIN IE00B6YX5D40 (USD-unhedged Dist). Low 0.35% TER, deep €3.4bn fund."
+   ],
+   "watchouts": [
+    "Modest headline yield (~1.97%) — this is a dividend-growth pick, not a high-income one; that's intentional balance.",
+    "US-only exposure by design — meant to complement your global/EM funds, not replace them.",
+    "Near its 52-week high (range €63.57-77.83) after a ~+14% year — fine for steady €50 averaging, not a dip.",
+    "SIX earlier ETF picks (VGWL, FGEQ, EUNY, SPYW, TDIV, ZPRI) are ALL still PENDING — your confirmed book hasn't grown since TTE on 29 Jul. Please confirm or skip at least one."
+   ],
+   "sell_review": "No sell actions today. All 7 confirmed holdings (O, PEP, BMY, TTE, V3YL, ZPRG, ISPA) remain intact quality dividend payers / broad ETFs — no dividend cuts, broken theses or major overvaluation. Note: the confirmed book has not grown since TTE (29 Jul); six ETF suggestions since are still unconfirmed. Today's job is to keep tilting the ETF sleeve toward ~50% while adding the missing US dividend-growth region.",
+   "status": "PENDING",
+   "sectors": {
+    "Consumer Staples": 20,
+    "Industrials": 18,
+    "Utilities": 14,
+    "Financials": 12,
+    "Materials": 10,
+    "Consumer Discretionary": 9,
+    "Health Care": 8,
+    "Energy": 5,
+    "Real Estate": 4
+   },
+   "regions": {
+    "North America": 100
    }
   }
  ]
